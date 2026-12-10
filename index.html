@@ -9,12 +9,26 @@
       content="FHxvMrYhkQVtR9kGbgXMszXP2_zOVAe87sCZRw7z31w"
     />
 
-    <link rel="stylesheet" href="src/css/general.css" />
-    <link rel="stylesheet" href="src/css/index.css" />
+    <link rel="stylesheet" defer href="src/css/general.css" />
+    <link rel="stylesheet" defer href="src/css/index.css" />
 
-    <link rel="apple-touch-icon" sizes="180x180" href="src/favicon/apple-touch-icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="src/favicon/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="src/favicon/favicon-16x16.png" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="src/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="src/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="src/favicon/favicon-16x16.png"
+    />
     <link rel="manifest" href="src/favicon/site.webmanifest" />
 
     <link
@@ -25,12 +39,12 @@
     />
 
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
+      rel="preload"
+      as="image"
+      href="/src/images/hero-img.webp"
+      fetchpriority="high"
     />
+
     <title>CookCipe | Search Ingredients. Find Recipes</title>
   </head>
   <body>
@@ -47,7 +61,12 @@
 
               <a class="search-btn" href="search.html">
                 <div class="btn-wrapper">
-                  <i class="icon fa-solid fa-magnifying-glass"></i>
+                  <div class="icon">
+                    <img
+                      src="/src/icons/magnifying-glass-svgrepo-com.svg"
+                      alt="Search Icon"
+                    />
+                  </div>
                   <span class="btn-text">Find Recipes</span>
                 </div>
               </a>
