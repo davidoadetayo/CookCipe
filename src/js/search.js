@@ -119,6 +119,7 @@ async function searchRecipe(query) {
         `;
 
         modal.classList.add("active");
+        document.documentElement.style.overflow = "hidden";
         document.body.style.overflow = "hidden";
       });
     });

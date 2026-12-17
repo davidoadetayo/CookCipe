@@ -17,12 +17,8 @@ const randomAPI = "https://www.themealdb.com/api/json/v1/1/random.php";
 
 closeBtn.addEventListener("click", () => {
   modal.classList.remove("active");
-  document.body.style.overflow = "";
 });
 
 modal.addEventListener("click", (e) => {
-  if (e.target === modal) {
-    modal.classList.remove("active");
-    document.body.style.overflow = "";
-  }
+  if (e.target === modal) modal.classList.remove("active");
 });
