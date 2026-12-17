@@ -9,6 +9,10 @@
   display: none;
 }
 
+html{
+  scroll-behavior: smooth;
+}
+
 body {
   position: relative;
   font-size: var(--fs-p);
@@ -17,10 +21,22 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
   min-height: 100vh;
+  opacity: 0;
+  animation: pageEnter 0.6s ease forwards;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 :root {
-  --font-family: "Ethereal", serif;
+  --font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 
   --fw-regular: 400;
   --fw-medium: 500;
@@ -54,17 +70,6 @@ body {
   color: var(--color-white);
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .container {
   width: 100%;
   margin: 0 auto;
@@ -77,18 +82,20 @@ main .container {
 
 main nav {
   position: fixed;
-  width: 100%;
-  top: 0;
-  left: 0;
-  right: 0;
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(8px);
-  transition: background 0.4s ease-in-out;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: var(--container-width);
+  max-width: 1200px;
+  background: rgba(15, 15, 15, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 100px;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
   z-index: 200;
-}
-
-main nav.scrolled {
-  background: var(--bg-gradient);
 }
 
 main nav .container {
@@ -96,10 +103,9 @@ main nav .container {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  width: var(--container-width);
-  max-width: 100%;
-  height: var(--nav-height);
-  padding: 1rem 2rem;
+  width: 100%;
+  height: 76px;
+  padding: 0.8rem 1.5rem;
 }
 
 main nav .logo {
@@ -112,85 +118,91 @@ main nav .logo a {
 
 main nav .logo span {
   font-size: var(--fs-lg);
-  color: var(--color-accent);
+  color: var(--color-white);
   font-weight: var(--fw-medium);
   font-style: italic;
+  letter-spacing: -1px;
 }
 
 main nav .logo span strong {
+  color: var(--color-accent);
   font-style: normal;
   font-weight: var(--fw-black);
 }
 
 main nav .btn-wrapper {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 0.5rem;
-}
-
-main nav .btn-wrapper {
-  position: relative;
+  padding: 0.9rem 1.3rem;
   font-size: var(--fs-small);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-bold);
   color: var(--color-white);
-  background-color: var(--color-accent);
-  border: none;
-  outline: 2px solid transparent;
-  border-radius: 1rem;
-  padding: 1rem 1rem;
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  border-radius: 100px;
   cursor: pointer;
-  transition: all 0.3s ease-in-out;
+  transition: all 0.3s ease;
   overflow: hidden;
   z-index: 1;
 }
 
 main nav .btn-wrapper:hover {
-  background-color: transparent;
-  color: var(--color-white);
-  outline-color: var(--color-accent);
+  background: transparent;
+  color: var(--color-accent);
 }
 
-.btn-wrapper a {
+main nav .btn-wrapper a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--fs-small);
   gap: 0.4rem;
+  font-size: var(--fs-small);
   text-decoration: none;
-  color: var(--color-white);
+  color: inherit;
 }
 
-.btn-wrapper .icon {
+main nav .btn-wrapper .icon {
+  width: 16px;
   height: 16px;
 }
 
-.icon img{
+main nav .btn-wrapper .icon img {
   display: block;
   width: 100%;
   height: 100%;
+  filter: brightness(0) invert(1);
 }
 
-main nav .btn-wrapper::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 1rem;
-  z-index: -1;
-  background: var(--bg-gradient);
-  transform: translateX(-100%);
-  transition: all 0.3s ease-in-out;
-}
+@media (max-width: 480px) {
+  main nav {
+    top: 1rem;
+    width: 94%;
+  }
 
-main nav .btn-wrapper:hover::before {
-  transform: translateX(0);
+  main nav .container {
+    height: 64px;
+    padding: 0.6rem 1rem;
+  }
+
+  main nav .logo span {
+    font-size: 1.6rem;
+  }
+
+  main nav .btn-wrapper {
+    padding: 0.8rem;
+  }
+
+  main nav .btn-wrapper .btn-text {
+    display: none;
+  }
 }
 
 .recipe-display {
   color: var(--color-white);
+  scroll-margin-top: var(--nav-height);
   min-height: 50vh;
 }
 
@@ -338,10 +350,12 @@ main nav .btn-wrapper:hover::before {
   background: rgba(0, 0, 0, 0.7);
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  padding-top: 3rem;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
+  z-index: 300;
 }
 
 .modal-overlay.active {
@@ -489,26 +503,4 @@ footer {
   font-size: var(--fs-p);
   font-weight: var(--fw-medium);
   padding: 2rem 0;
-}
-
-@media (max-width: 480px) {
-  main nav .container {
-    padding: 1rem;
-  }
-
-  .recipe-display .container {
-    padding: 2rem 1rem;
-  }
-
-  .btn-wrapper .btn-text {
-    display: none;
-  }
-
-  .btn-wrapper a {
-    gap: 0;
-  }
-
-  main nav .btn-wrapper {
-    padding: 1rem;
-  }
 }

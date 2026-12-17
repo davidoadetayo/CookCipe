@@ -57,32 +57,17 @@
 }
 
 section.container {
-  margin-top: var(--nav-height);
+  margin-top: calc(var(--nav-height) + 2rem);
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2rem;
   padding: 2rem;
   justify-content: space-between;
-  animation: fadeIn 0.3s ease;
 }
 
 .recipe-display {
   padding-bottom: 5rem;
-}
-
-@keyframes fadeIn {
-  0% {
-    opacity: 0.1;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
-
-  100% {
-    opacity: 1;
-  }
 }
 
 .footer {

@@ -8,19 +8,24 @@
     <link rel="stylesheet" href="src/css/search.css" />
 
     <link
-      rel="stylesheet"
-      href="src/css/font.css"
-      media="print"
-      onload="this.media = 'all'"
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="src/favicon/apple-touch-icon.png"
     />
-
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
-      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="src/favicon/favicon-32x32.png"
     />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="src/favicon/favicon-16x16.png"
+    />
+    <link rel="manifest" href="src/favicon/site.webmanifest" />
+
     <title>CookCipe | Search Ingredients. Find Recipes</title>
   </head>
   <body>
@@ -39,14 +44,17 @@
         <section class="container">
           <form class="search-form" autocomplete="off">
             <span class="icon">
-              <i class="fa-solid fa-magnifying-glass"></i>
+              <img
+                src="./src/icons/magnifying-glass-svgrepo-com (1).svg"
+                alt="Search Icon"
+              />
             </span>
 
             <input
               type="text"
               name="search-bar"
               class="search-bar"
-              placeholder="Search for a recipe (e g Chicken)"
+              placeholder="Search for a recipe (e.g Chicken)"
             />
 
             <button class="search-btn" type="submit">Search</button>

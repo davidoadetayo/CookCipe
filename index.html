@@ -9,8 +9,8 @@
       content="FHxvMrYhkQVtR9kGbgXMszXP2_zOVAe87sCZRw7z31w"
     />
 
-    <link rel="stylesheet" defer href="src/css/general.css" />
-    <link rel="stylesheet" defer href="src/css/index.css" />
+    <link rel="stylesheet" href="src/css/general.css" />
+    <link rel="stylesheet" href="src/css/index.css" />
 
     <link
       rel="apple-touch-icon"
@@ -31,20 +31,6 @@
     />
     <link rel="manifest" href="src/favicon/site.webmanifest" />
 
-    <link
-      rel="stylesheet"
-      href="src/css/font.css"
-      media="print"
-      onload="this.media = 'all'"
-    />
-
-    <link
-      rel="preload"
-      as="image"
-      href="/src/images/hero-img.webp"
-      fetchpriority="high"
-    />
-
     <title>CookCipe | Search Ingredients. Find Recipes</title>
   </head>
   <body>
@@ -55,7 +41,7 @@
             <div class="container">
               <div class="logo">
                 <a href="index.html">
-                  <span> <strong>Cook</strong>Cipe</span>
+                  <span><strong>Cook</strong>Cipe</span>
                 </a>
               </div>
 
@@ -64,7 +50,7 @@
                   <div class="icon">
                     <img
                       src="/src/icons/magnifying-glass-svgrepo-com.svg"
-                      alt="Search Icon"
+                      alt=""
                     />
                   </div>
                   <span class="btn-text">Find Recipes</span>
@@ -74,18 +60,51 @@
           </nav>
 
           <div class="hero-container">
-            <h1 class="hero-h1">
-              Discover simple recipes <br />
-              made for everyday cooking
-            </h1>
+            <div class="hero-content">
+              <span class="hero-tag">GOOD FOOD, MADE SIMPLE</span>
 
-            <p class="hero-p">
-              Explore, save, and share recipes from a growing community of cooks
-            </p>
+              <h1 class="hero-h1">
+                Discover simple recipes
+                <span>made for everyday cooking.</span>
+              </h1>
+
+              <p class="hero-p">
+                Find your next favourite meal. Explore delicious recipes, save
+                the ones you love, and bring something new to your table
+              </p>
+
+              <div class="hero-actions">
+                <a href="search.html" class="hero-primary-btn">
+                  Explore Recipes
+                  <span aria-hidden="true">→</span>
+                </a>
+
+                <a href="#popular-recipes" class="hero-secondary-btn">
+                  Browse Popular Recipes
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-visual">
+              <div class="hero-image">
+                <img
+                  src="/src/images/hero-img.webp"
+                  alt="A delicious freshly prepared meal"
+                />
+              </div>
+
+              <div class="hero-image-card">
+                <span class="hero-card-icon">✳</span>
+                <div>
+                  <strong>Made for food lovers</strong>
+                  <p>Discover something delicious.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section class="recipe-display">
+        <section class="recipe-display" id="popular-recipes">
           <div class="container">
             <h2>Popular Recipes</h2>
 
